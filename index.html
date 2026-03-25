@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BREVE — Single Origin. Pure Ritual.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ═══ PRELOADER ═══ -->
+  <div class="preloader" id="preloader">
+    <canvas class="preloader__canvas" id="preloaderCanvas"></canvas>
+    <div class="preloader__info">
+      <div class="preloader__brand">BREVE</div>
+      <div class="preloader__percent" id="preloaderPercent">0%</div>
+    </div>
+  </div>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav class="nav" id="mainNav">
+    <div class="nav__inner container">
+      <a href="#hero" class="nav__logo">
+        <svg class="nav__logo-bean" viewBox="0 0 24 32" fill="none" aria-hidden="true">
+          <ellipse cx="12" cy="16" rx="8" ry="13" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 3 Q16 10 12 16 Q8 22 12 29" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" fill="none"/>
+        </svg>
+        <span>BREVE</span>
+      </a>
+
+      <ul class="nav__links">
+        <li><a href="#story">Story</a></li>
+        <li><a href="#ritual">Ritual</a></li>
+        <li><a href="#catalog">Catalog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav__meta">
+        <div class="nav__lang">
+          <button class="nav__lang-btn nav__lang-btn--active" data-lang="en">EN</button>
+          <span>/</span>
+          <button class="nav__lang-btn" data-lang="ua">UA</button>
+        </div>
+        <a href="tel:+380000000000" class="nav__phone">+38 (000) 000-00-00</a>
+      </div>
+
+      <button class="nav__burger" id="navBurger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="nav__mobile" id="navMobile">
+      <ul>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#ritual">Ritual</a></li>
+        <li><a href="#catalog">Catalog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" id="hero">
+    <div class="hero__beans" aria-hidden="true">
+      <span class="bean bean--1">
+        <svg viewBox="0 0 24 32" fill="none"><ellipse cx="12" cy="16" rx="8" ry="13" stroke="currentColor" stroke-width="1.5"/><path d="M12 3 Q16 10 12 16 Q8 22 12 29" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </span>
+      <span class="bean bean--2">
+        <svg viewBox="0 0 24 32" fill="none"><ellipse cx="12" cy="16" rx="8" ry="13" stroke="currentColor" stroke-width="1.5"/><path d="M12 3 Q16 10 12 16 Q8 22 12 29" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </span>
+      <span class="bean bean--3">
+        <svg viewBox="0 0 24 32" fill="none"><ellipse cx="12" cy="16" rx="8" ry="13" stroke="currentColor" stroke-width="1.5"/><path d="M12 3 Q16 10 12 16 Q8 22 12 29" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </span>
+      <span class="bean bean--4">
+        <svg viewBox="0 0 24 32" fill="none"><ellipse cx="12" cy="16" rx="8" ry="13" stroke="currentColor" stroke-width="1.5"/><path d="M12 3 Q16 10 12 16 Q8 22 12 29" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </span>
+      <span class="bean bean--5">
+        <svg viewBox="0 0 24 32" fill="none"><ellipse cx="12" cy="16" rx="8" ry="13" stroke="currentColor" stroke-width="1.5"/><path d="M12 3 Q16 10 12 16 Q8 22 12 29" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </span>
+      <span class="bean bean--6">
+        <svg viewBox="0 0 24 32" fill="none"><ellipse cx="12" cy="16" rx="8" ry="13" stroke="currentColor" stroke-width="1.5"/><path d="M12 3 Q16 10 12 16 Q8 22 12 29" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </span>
+    </div>
+
+    <div class="hero__content container">
+      <p class="hero__eyebrow">Single Origin Coffee</p>
+      <h1 class="hero__heading">
+        Single Origin.<br>
+        <em>Pure Ritual.</em>
+      </h1>
+      <p class="hero__sub">From volcanic highlands to your cup — no compromises, no blends, no shortcuts.</p>
+      <a href="#catalog" class="btn btn--primary">Explore the Range</a>
+    </div>
+
+    <div class="hero__cup-wrap">
+      <canvas class="hero__canvas" id="heroCanvas"></canvas>
+    </div>
+
+    <a href="#story" class="hero__scroll-cue" aria-label="Scroll down">
+      <span class="hero__scroll-line"></span>
+      <span class="hero__scroll-text">Scroll</span>
+    </a>
+  </section>
+
+  <!-- ═══ STORY ═══ -->
+  <section class="story section" id="story">
+    <div class="container story__grid">
+      <div class="story__text reveal">
+        <span class="section-label">Our Philosophy</span>
+        <h2 class="story__heading">One origin.<br><em>One taste.</em></h2>
+        <p class="story__body">Every bag of BREVE traces back to a single farm, a single harvest, a single story. We source directly from growers we know by name, roast with obsessive precision, and ship before the flavour has any chance to fade.</p>
+        <p class="story__body">No blending. No compromise. Just coffee the way it was meant to be experienced — honest, traceable, and extraordinarily alive.</p>
+        <a href="#catalog" class="btn btn--outline">Meet the Origins</a>
+      </div>
+
+      <div class="story__image reveal reveal--right">
+        <div class="img-placeholder img-placeholder--portrait">
+          <svg class="img-placeholder__icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <ellipse cx="16" cy="16" rx="10" ry="14" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 2 Q21 9 16 16 Q11 23 16 30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" fill="none"/>
+          </svg>
+          <span class="img-placeholder__label">Farm Story Image<br>560 × 640</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BREWING RITUAL ═══ -->
+  <section class="ritual section" id="ritual">
+    <div class="container">
+      <div class="ritual__header reveal">
+        <span class="section-label">The Process</span>
+        <h2 class="ritual__heading">Four steps to<br><em>the perfect cup.</em></h2>
+      </div>
+
+      <div class="ritual__steps">
+        <div class="ritual__step reveal" data-delay="0">
+          <div class="ritual__step-number">01</div>
+          <div class="ritual__step-icon">
+            <svg viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="27" stroke="currentColor" stroke-width="1"/>
+              <rect x="18" y="14" width="20" height="6" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="20" y="20" width="16" height="18" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="24" y1="38" x2="24" y2="44" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="32" y1="38" x2="32" y2="44" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="22" y1="26" x2="34" y2="26" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+          <h3 class="ritual__step-title">Grind</h3>
+          <p class="ritual__step-desc">Grind fresh, directly before brewing. Medium-coarse for filter, fine for espresso. Never pre-ground.</p>
+        </div>
+
+        <div class="ritual__step reveal" data-delay="150">
+          <div class="ritual__step-number">02</div>
+          <div class="ritual__step-icon">
+            <svg viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="27" stroke="currentColor" stroke-width="1"/>
+              <path d="M28 14 L28 42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M20 22 L28 14 L36 22" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <rect x="16" y="38" width="24" height="4" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M22 28 Q28 24 34 28" stroke="currentColor" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+          <h3 class="ritual__step-title">Heat</h3>
+          <p class="ritual__step-desc">Water at 92–96 °C. Too hot scorches; too cool under-extracts. Precision is the ritual.</p>
+        </div>
+
+        <div class="ritual__step reveal" data-delay="300">
+          <div class="ritual__step-number">03</div>
+          <div class="ritual__step-icon">
+            <svg viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="27" stroke="currentColor" stroke-width="1"/>
+              <path d="M18 18 L22 38 L34 38 L38 18 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <line x1="24" y1="38" x2="22" y2="44" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="32" y1="38" x2="34" y2="44" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M24 22 Q26 28 28 30 Q30 28 32 22" stroke="currentColor" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+          <h3 class="ritual__step-title">Brew</h3>
+          <p class="ritual__step-desc">Pour slowly in concentric circles. Allow the bloom — 30 seconds for CO₂ to release.</p>
+        </div>
+
+        <div class="ritual__step reveal" data-delay="450">
+          <div class="ritual__step-number">04</div>
+          <div class="ritual__step-icon">
+            <svg viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="27" stroke="currentColor" stroke-width="1"/>
+              <path d="M18 30 Q18 40 28 40 Q38 40 38 30 L38 26 L18 26 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M38 30 Q44 30 44 35 Q44 40 38 38" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <path d="M22 22 Q22 18 26 18" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none"/>
+              <path d="M28 20 Q28 14 32 14" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <h3 class="ritual__step-title">Enjoy</h3>
+          <p class="ritual__step-desc">No sugar. No rush. Let the origin speak for itself in every sip.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS ═══ -->
+  <section class="stats section" id="stats">
+    <div class="container stats__grid">
+      <div class="stats__item reveal">
+        <span class="stats__number" data-target="12" data-suffix="">12</span>
+        <span class="stats__unit">Origins</span>
+        <p class="stats__desc">Countries of direct-trade sourcing</p>
+      </div>
+      <div class="stats__item reveal" data-delay="100">
+        <span class="stats__number" data-target="3" data-suffix="">3</span>
+        <span class="stats__unit">Roast Profiles</span>
+        <p class="stats__desc">Light, medium, and dark — each dialled in precisely</p>
+      </div>
+      <div class="stats__item reveal" data-delay="200">
+        <span class="stats__number" data-target="100" data-suffix="%">100%</span>
+        <span class="stats__unit">Arabica</span>
+        <p class="stats__desc">Zero robusta, zero compromise</p>
+      </div>
+      <div class="stats__item reveal" data-delay="300">
+        <span class="stats__number" data-target="2019" data-suffix="">2019</span>
+        <span class="stats__unit">Founded</span>
+        <p class="stats__desc">Years of uncompromising craft</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CATALOG ═══ -->
+  <section class="catalog" id="catalog">
+    <!-- 3D cup stage -->
+    <div class="catalog__stage">
+      <canvas id="catalogCanvas"></canvas>
+      <div class="catalog__stage-hint">drag to rotate</div>
+    </div>
+
+    <!-- Product info panel -->
+    <div class="catalog__info">
+      <div class="catalog__info-top">
+        <span class="section-label">The Range</span>
+        <div class="catalog__counter">
+          <span class="catalog__counter-current" id="catalogCurrent">01</span>
+          <span class="catalog__counter-sep">/</span>
+          <span class="catalog__counter-total">06</span>
+        </div>
+      </div>
+
+      <div class="catalog__content" id="catalogContent">
+        <span class="catalog__origin" id="catalogOrigin">Ethiopia · Yirgacheffe</span>
+        <h2 class="catalog__name" id="catalogName">Midnight Bloom</h2>
+        <div class="catalog__notes" id="catalogNotes">
+          <span class="note-tag">Blueberry</span>
+          <span class="note-tag">Jasmine</span>
+          <span class="note-tag">Dark Chocolate</span>
+        </div>
+        <p class="catalog__weight" id="catalogWeight">250 g &nbsp;·&nbsp; Light Roast</p>
+        <a href="#contact" class="btn btn--primary">Order Now</a>
+      </div>
+
+      <!-- Cup color swatches -->
+      <div class="catalog__swatches" id="catalogSwatches">
+        <span class="catalog__swatches-label">Cup colour</span>
+        <div class="catalog__swatches-row" id="catalogSwatchRow"></div>
+      </div>
+    </div>
+
+    <!-- Bottom nav tabs -->
+    <nav class="catalog__nav" id="catalogNav" aria-label="Coffee variants">
+      <button class="catalog__nav-btn catalog__nav-btn--active" data-index="0">
+        <span class="catalog__nav-num">01</span>
+        <span class="catalog__nav-name">Midnight Bloom</span>
+      </button>
+      <button class="catalog__nav-btn" data-index="1">
+        <span class="catalog__nav-num">02</span>
+        <span class="catalog__nav-name">Crimson Peak</span>
+      </button>
+      <button class="catalog__nav-btn" data-index="2">
+        <span class="catalog__nav-num">03</span>
+        <span class="catalog__nav-name">Iron Mountain</span>
+      </button>
+      <button class="catalog__nav-btn" data-index="3">
+        <span class="catalog__nav-num">04</span>
+        <span class="catalog__nav-name">Gold Thread</span>
+      </button>
+      <button class="catalog__nav-btn" data-index="4">
+        <span class="catalog__nav-num">05</span>
+        <span class="catalog__nav-name">Silk Route</span>
+      </button>
+      <button class="catalog__nav-btn" data-index="5">
+        <span class="catalog__nav-num">06</span>
+        <span class="catalog__nav-name">First Light</span>
+      </button>
+    </nav>
+  </section>
+
+
+  <!-- ═══ CONTACT ═══ -->
+  <section class="contact section" id="contact">
+    <div class="container contact__grid">
+      <div class="contact__text reveal">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="contact__heading">Partner<br><em>with us.</em></h2>
+        <p class="contact__sub">Direct trade partnerships, wholesale enquiries, and private label roasting — we build relationships that last as long as good coffee does.</p>
+        <div class="contact__details">
+          <div class="contact__detail">
+            <span class="contact__detail-label">Email</span>
+            <span>hello@breve.coffee</span>
+          </div>
+          <div class="contact__detail">
+            <span class="contact__detail-label">Phone</span>
+            <span>+38 (000) 000-00-00</span>
+          </div>
+          <div class="contact__detail">
+            <span class="contact__detail-label">Hours</span>
+            <span>Mon–Sat, 09:00–18:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact__form-wrap reveal reveal--right">
+        <form class="contact__form" id="contactForm" novalidate>
+          <div class="form-field">
+            <label for="fieldName" class="form-label">Your Name</label>
+            <input type="text" id="fieldName" name="name" class="form-input" placeholder="Jane Smith" required>
+          </div>
+          <div class="form-field">
+            <label for="fieldEmail" class="form-label">Email Address</label>
+            <input type="email" id="fieldEmail" name="email" class="form-input" placeholder="jane@company.com" required>
+          </div>
+          <div class="form-field">
+            <label for="fieldMessage" class="form-label">Message</label>
+            <textarea id="fieldMessage" name="message" class="form-input form-input--textarea" rows="5" placeholder="Tell us about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#hero" class="nav__logo">
+          <svg class="nav__logo-bean" viewBox="0 0 24 32" fill="none" aria-hidden="true">
+            <ellipse cx="12" cy="16" rx="8" ry="13" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 3 Q16 10 12 16 Q8 22 12 29" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" fill="none"/>
+          </svg>
+          <span>BREVE</span>
+        </a>
+        <p class="footer__tagline">Single Origin. Pure Ritual.</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul>
+          <li><a href="#story">Story</a></li>
+          <li><a href="#ritual">Ritual</a></li>
+          <li><a href="#catalog">Catalog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram" class="footer__social-link">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook" class="footer__social-link">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn" class="footer__social-link">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>© 2026 BREVE Coffee. All rights reserved.</p>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
